@@ -1,5 +1,5 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/VeterinariaCitas.Console/VeterinariaCitas.Console.csproj" />
+    <Project Path="src/VeterinariaCitas.Consola/VeterinariaCitas.Consola.csproj" />
   </Folder>
 </Solution>

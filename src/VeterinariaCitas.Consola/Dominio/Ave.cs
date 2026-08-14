@@ -1,13 +1,13 @@
-namespace VeterinariaCitas.Console.Domain.Entities;
+namespace VeterinariaCitas.Consola.Dominio;
 
 public sealed class Ave : Mascota
 {
-    private const decimal FactorAjusteDosis = 0.50m;
+    private const double FactorDosis = 0.50;
     private double _envergaduraAlas;
 
-    public Ave(string nombre, int edad, decimal pesoKg, string nombrePropietario,
-        double envergaduraAlas, bool puedeVolar)
-        : base(nombre, edad, pesoKg, nombrePropietario)
+    public Ave(string nombre, double peso, string sexo, int edad, string propietario,
+        EstadoPaciente estadoPaciente, double envergaduraAlas, bool puedeVolar)
+        : base(nombre, peso, sexo, edad, propietario, estadoPaciente)
     {
         EnvergaduraAlas = envergaduraAlas;
         PuedeVolar = puedeVolar;
@@ -31,9 +31,9 @@ public sealed class Ave : Mascota
 
     public bool PuedeVolar { get; set; }
 
-    public override decimal CalcularDosis(decimal dosisBaseMgPorKg)
+    public override double CalcularDosis(double dosisPorKg)
     {
-        return base.CalcularDosis(dosisBaseMgPorKg) * FactorAjusteDosis;
+        return base.CalcularDosis(dosisPorKg) * FactorDosis;
     }
 
     public override string MostrarInformacion()
